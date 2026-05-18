@@ -1,0 +1,83 @@
+import SlideList from "@/components/SlideList";
+import { PLACEHOLDER_HTML } from "@/utils/placeholder";
+import { loadContent, saveContent } from "@/utils/storage";
+import { useEffect, useRef, useState } from "react";
+
+interface EditorProps {
+	onPresent?: () => void;
+}
+
+export default function Editor({ onPresent }: EditorProps) {
+	const [html, setHtml] = useState(() => loadContent() ?? PLACEHOLDER_HTML);
+	const [error, setError] = useState<string | null>(null);
+	const saveTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
+
+	useEffect(() => {
+		return () => {
+			if (saveTimeoutRef.current) {
+				clearTimeout(saveTimeoutRef.current);
+			}
+		};
+	}, []);
+
+	const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+		const value = e.target.value;
+		setHtml(value);
+		setError(null);
+
+		if (saveTimeoutRef.current) {
+			clearTimeout(saveTimeoutRef.current);
+		}
+		saveTimeoutRef.current = setTimeout(() => {
+			try {
+				saveContent(value);
+			} catch (err) {
+				setError(
+					err instanceof Error ? err.message : "Failed to save content.",
+				);
+			}
+		}, 300);
+	};
+
+	return (
+		<div className="flex flex-col h-screen">
+			<header className="flex items-center justify-between px-4 py-2 border-b border-gray-700 bg-gray-900">
+				<h1 className="text-sm font-medium text-gray-300">Slide Editor</h1>
+				{onPresent && (
+					<button
+						type="button"
+						onClick={onPresent}
+						className="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-500"
+					>
+						Present
+					</button>
+				)}
+			</header>
+			{error && (
+				<div
+					className="px-4 py-2 bg-red-900 text-red-200 text-sm"
+					data-testid="error-banner"
+				>
+					{error}
+				</div>
+			)}
+			<div className="flex flex-1 min-h-0">
+				<div className="flex-1 flex flex-col">
+					<textarea
+						data-testid="html-editor"
+						className="flex-1 resize-none p-4 font-mono text-sm bg-gray-900 text-gray-100 outline-none"
+						value={html}
+						onChange={handleChange}
+						placeholder="Paste your HTML here..."
+					/>
+				</div>
+				<div
+					className="flex-1 border-l border-gray-700 bg-gray-800"
+					data-testid="preview-panel"
+				>
+					<SlideList html={html} />
+				</div>
+			</div>
+		</div>
+	);
+}

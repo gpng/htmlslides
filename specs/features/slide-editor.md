@@ -88,7 +88,8 @@ Behaviour: Iframe area shows browser's default blocked message; other slides una
 
 ### Dependencies
 
-- None (no backend, no external services required at runtime)
+- reveal.js v5 (slide rendering and scaling in both editor preview and presentation mode)
+- No backend or external services required at runtime
 
 ---
 
@@ -101,7 +102,6 @@ Behaviour: Iframe area shows browser's default blocked message; other slides una
 - Export / import
 - Raster images (photos, PNGs, JPGs)
 - Code syntax highlighting
-- Slide transition animations
 - Speaker notes / presenter mode
 - Collaborative editing
 - Theming system or templates

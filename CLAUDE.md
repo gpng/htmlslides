@@ -39,4 +39,6 @@ pnpm test                 # Run unit tests (Vitest)
 - **No accounts or auth**. Single-user browser app
 - **No feature flags**. No gating logic
 - **Slide format**: Raw HTML with `<section>` elements as slide delimiters
-- **Presentation**: Fullscreen API, 16:9 aspect ratio, keyboard/click/touch navigation
+- **Presentation**: reveal.js (1280x720 canvas, auto-scaled), Fullscreen API, keyboard/click/touch navigation
+- **Editor preview**: Same reveal.js renderer as presentation (one instance per slide, stacked vertically)
+- **Key dependency**: reveal.js v5 for slide rendering/scaling in both editor and presentation
