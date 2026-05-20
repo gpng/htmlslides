@@ -153,4 +153,15 @@ describe("Editor", () => {
 		// Modal should be gone
 		expect(screen.queryByTestId("modal-overlay")).not.toBeInTheDocument();
 	});
+
+	describe("Share button", () => {
+		it("renders Share button in Editor header", () => {
+			render(<Editor />);
+			const buttons = screen.getAllByRole("button");
+			const shareButton = buttons.find((btn) =>
+				btn.textContent?.includes("Share"),
+			);
+			expect(shareButton).toBeInTheDocument();
+		});
+	});
 });

@@ -131,6 +131,14 @@ The prompt template must communicate the following information. Exact wording is
 - Start with `<style>` block (if needed), then `<section>` elements
 - Keep HTML compact (localStorage has ~5-10MB limit)
 
+### URL sharing
+- After generating slides, the AI tool can produce a shareable URL that opens the editor with slides pre-loaded
+- Encoding method: gzip compress the HTML output, then base64url-encode it (replace `+` → `-`, `/` → `_`, strip trailing `=`)
+- URL format: `https://<domain>/#<encoded-result>` — the domain is dynamic, derived from the current app origin at render time (not hardcoded)
+- Shell command for encoding: `cat << 'SLIDES' | gzip -9 | base64 | tr '+/' '-_' | tr -d '='` followed by the HTML, closed with `SLIDES`
+- The template must instruct the AI to output the shareable URL after generating the slides HTML
+- Size constraint: only encode if raw HTML is under 150KB (URLs over ~64KB may fail in some browsers)
+
 ### Example (good)
 
 A well-formed 3-slide deck demonstrating proper structure:

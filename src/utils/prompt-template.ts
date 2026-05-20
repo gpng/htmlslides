@@ -1,4 +1,5 @@
-export const PROMPT_TEMPLATE = `Slide Generation Prompt
+export function getPromptTemplate(origin: string): string {
+	return `Slide Generation Prompt
 
 You are generating HTML slides for a reveal.js-based presentation editor. Follow these rules exactly.
 
@@ -170,4 +171,32 @@ Common Mistakes to Avoid
     <p style="font-size:28px;">Properly padded and centered</p>
   </div>
 </section>
+
+Sharing via URL
+
+After generating the slides HTML, produce a shareable URL that opens the editor with slides pre-loaded.
+
+Encoding method:
+1. gzip compress the full HTML output
+2. base64url-encode it (replace + with -, / with _, strip trailing =)
+
+URL format: ${origin}/#<encoded-result>
+
+Shell command to encode:
+cat << 'SLIDES' | gzip -9 | base64 | tr '+/' '-_' | tr -d '='
+<your HTML output here>
+SLIDES
+
+Then output the URL: ${origin}/#<paste-encoded-result>
+
+Always output the shareable URL after generating slides.
+
+Size constraint: only encode if the raw HTML is under 150KB. URLs over ~64KB may not work in all browsers.
 `;
+}
+
+export const PROMPT_TEMPLATE = getPromptTemplate(
+	typeof window !== "undefined"
+		? window.location.origin
+		: "https://example.com",
+);

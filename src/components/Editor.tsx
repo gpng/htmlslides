@@ -1,18 +1,43 @@
 import PromptTemplateModal from "@/components/PromptTemplateModal";
 import SlideList from "@/components/SlideList";
+import { copyToClipboard } from "@/utils/clipboard";
 import { PLACEHOLDER_HTML } from "@/utils/placeholder";
 import { loadContent, saveContent } from "@/utils/storage";
+import { encodeToHash } from "@/utils/url-codec";
 import { useEffect, useRef, useState } from "react";
 
 interface EditorProps {
 	onPresent?: () => void;
+	initialContent?: string | null;
 }
 
-export default function Editor({ onPresent }: EditorProps) {
-	const [html, setHtml] = useState(() => loadContent() ?? PLACEHOLDER_HTML);
+export default function Editor({ onPresent, initialContent }: EditorProps) {
+	const [html, setHtml] = useState(
+		() => initialContent ?? loadContent() ?? PLACEHOLDER_HTML,
+	);
+	const [shareButtonText, setShareButtonText] = useState("Share");
 	const [error, setError] = useState<string | null>(null);
 	const [showPrompt, setShowPrompt] = useState(false);
 	const saveTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
+
+	const handleShare = async () => {
+		if (new Blob([html]).size > 150_000) {
+			setShareButtonText("Too large");
+			setTimeout(() => setShareButtonText("Share"), 2000);
+			return;
+		}
+
+		try {
+			const encoded = await encodeToHash(html);
+			const url = `${window.location.origin}${window.location.pathname}#${encoded}`;
+			await copyToClipboard(url);
+			setShareButtonText("Copied!");
+			setTimeout(() => setShareButtonText("Share"), 2000);
+		} catch {
+			setShareButtonText("Copy failed");
+			setTimeout(() => setShareButtonText("Share"), 2000);
+		}
+	};
 
 	useEffect(() => {
 		return () => {
@@ -52,6 +77,13 @@ export default function Editor({ onPresent }: EditorProps) {
 						className="px-3 py-1 text-sm bg-gray-700 text-gray-200 rounded hover:bg-gray-600 transition-colors"
 					>
 						AI Prompt
+					</button>
+					<button
+						type="button"
+						onClick={handleShare}
+						className="px-3 py-1 text-sm bg-gray-700 text-gray-200 rounded hover:bg-gray-600 transition-colors"
+					>
+						{shareButtonText}
 					</button>
 					{onPresent && (
 						<button
