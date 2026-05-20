@@ -28,7 +28,7 @@ export default function SlidePreview({
 		const slidesContainer = deckRef.current.querySelector(".slides");
 		if (!slidesContainer) return;
 
-		slidesContainer.innerHTML = `<style>.reveal .slides section { background: #fff; color: #000; text-align: left; }${preamble}</style>${slides.map((s) => `<section>${s}</section>`).join("")}`;
+		slidesContainer.innerHTML = `<style>.reveal .slides section { background: #fff; color: #000; text-align: left; height: 100%; }${preamble}</style>${slides.map((s) => `<section>${s}</section>`).join("")}`;
 
 		if (revealRef.current) {
 			revealRef.current.destroy();

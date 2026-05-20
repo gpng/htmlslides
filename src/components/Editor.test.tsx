@@ -76,4 +76,81 @@ describe("Editor", () => {
 		});
 		vi.useRealTimers();
 	});
+
+	it('"AI Prompt" button exists in header', () => {
+		render(<Editor />);
+		const buttons = screen.getAllByRole("button");
+		const aiPromptButton = buttons.find((btn) =>
+			btn.textContent?.includes("AI Prompt"),
+		);
+		expect(aiPromptButton).toBeInTheDocument();
+	});
+
+	it("clicking AI Prompt button opens the modal", async () => {
+		const user = userEvent.setup();
+		render(<Editor />);
+
+		// Find and click the AI Prompt button
+		const buttons = screen.getAllByRole("button");
+		const aiPromptButton = buttons.find((btn) =>
+			btn.textContent?.includes("AI Prompt"),
+		);
+		if (!aiPromptButton) throw new Error("AI Prompt button not found");
+
+		await user.click(aiPromptButton);
+
+		// Modal should be visible (check for modal content)
+		expect(screen.getByText(/AI Prompt Template/i)).toBeInTheDocument();
+		expect(screen.getByTestId("modal-overlay")).toBeInTheDocument();
+	});
+
+	it("modal can be dismissed with close button", async () => {
+		const user = userEvent.setup();
+		render(<Editor />);
+
+		// Open modal
+		const buttons = screen.getAllByRole("button");
+		const aiPromptButton = buttons.find((btn) =>
+			btn.textContent?.includes("AI Prompt"),
+		);
+		if (!aiPromptButton) throw new Error("AI Prompt button not found");
+
+		await user.click(aiPromptButton);
+
+		// Modal should be visible
+		expect(screen.getByTestId("modal-overlay")).toBeInTheDocument();
+
+		// Click close button (×)
+		const allButtons = screen.getAllByRole("button");
+		const closeButton = allButtons.find((btn) => btn.textContent === "×");
+		if (!closeButton) throw new Error("Close button not found");
+
+		await user.click(closeButton);
+
+		// Modal should be gone
+		expect(screen.queryByTestId("modal-overlay")).not.toBeInTheDocument();
+	});
+
+	it("modal can be dismissed with Escape key", async () => {
+		const user = userEvent.setup();
+		render(<Editor />);
+
+		// Open modal
+		const buttons = screen.getAllByRole("button");
+		const aiPromptButton = buttons.find((btn) =>
+			btn.textContent?.includes("AI Prompt"),
+		);
+		if (!aiPromptButton) throw new Error("AI Prompt button not found");
+
+		await user.click(aiPromptButton);
+
+		// Modal should be visible
+		expect(screen.getByTestId("modal-overlay")).toBeInTheDocument();
+
+		// Press Escape
+		await user.keyboard("{Escape}");
+
+		// Modal should be gone
+		expect(screen.queryByTestId("modal-overlay")).not.toBeInTheDocument();
+	});
 });

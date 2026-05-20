@@ -1,104 +1,111 @@
 export const PLACEHOLDER_HTML = `<style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
 
-  body {
+  section {
     font-family: 'Inter', sans-serif;
-    margin: 0;
-    padding: 0;
     color: #1e293b;
+    position: relative;
+    overflow: hidden;
   }
 
-  section {
-    position: relative;
+  .slide-content {
     padding: 60px 80px;
-    overflow: hidden;
     box-sizing: border-box;
     width: 100%;
     height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
-  h1 {
-    font-size: 3.2em;
+  .title-main {
+    font-size: 72px;
     font-weight: 700;
+    letter-spacing: -2px;
     margin: 0 0 16px;
-    letter-spacing: -1px;
   }
 
-  h2 {
-    font-size: 2.2em;
-    font-weight: 600;
+  .title-sub {
+    font-size: 36px;
+    font-weight: 300;
+    color: #64748b;
+    margin: 0;
+  }
+
+  .heading {
+    font-size: 48px;
+    font-weight: 700;
     margin: 0 0 32px;
     color: #0f172a;
   }
 
-  p {
-    font-size: 1.4em;
-    line-height: 1.6;
+  .body {
+    font-size: 28px;
+    line-height: 1.7;
     color: #475569;
-    margin: 0 0 16px;
   }
 
-  ul {
-    font-size: 1.3em;
-    line-height: 2.2;
-    color: #334155;
-    padding-left: 24px;
+  .caption {
+    font-size: 20px;
+    color: #94a3b8;
   }
 
-  .subtitle {
-    font-size: 1.6em;
-    font-weight: 300;
-    color: #64748b;
+  .center-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 60px 80px;
+    box-sizing: border-box;
   }
 
   .badge {
     display: inline-block;
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 0.9em;
+    padding: 8px 20px;
+    border-radius: 24px;
+    font-size: 20px;
     font-weight: 600;
     background: #eff6ff;
     color: #2563eb;
     margin-bottom: 24px;
   }
 
-  .grid {
+  .grid-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 32px;
+    gap: 28px;
+    margin-top: 24px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
     margin-top: 24px;
   }
 
   .card {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 28px;
+    border-radius: 16px;
+    padding: 32px;
+    text-align: left;
   }
 
-  .card h3 {
-    font-size: 1.2em;
+  .card-title {
+    font-size: 24px;
     font-weight: 600;
     margin: 0 0 8px;
     color: #0f172a;
   }
 
-  .card p {
-    font-size: 1em;
+  .card-body {
+    font-size: 20px;
+    color: #64748b;
     margin: 0;
-  }
-
-  .shape-circle {
-    position: absolute;
-    border-radius: 50%;
-    opacity: 0.08;
-  }
-
-  .shape-rect {
-    position: absolute;
-    border-radius: 24px;
-    opacity: 0.06;
-    transform: rotate(-12deg);
+    line-height: 1.5;
   }
 
   .accent-bar {
@@ -106,108 +113,189 @@ export const PLACEHOLDER_HTML = `<style>
     height: 5px;
     background: #2563eb;
     border-radius: 3px;
+    margin-bottom: 28px;
+  }
+
+  .shape-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.07;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
     margin-bottom: 24px;
   }
 
-  .center {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    height: 100%;
+  .feature-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
   }
 
-  .bottom-label {
+  .feature-text {
+    font-size: 26px;
+    color: #334155;
+    line-height: 1.5;
+  }
+
+  .footer {
     position: absolute;
-    bottom: 32px;
+    bottom: 28px;
     left: 80px;
-    font-size: 0.85em;
+    right: 80px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
     color: #94a3b8;
   }
 </style>
 
-<section>
-  <div class="shape-circle" style="width:500px;height:500px;background:#2563eb;top:-150px;right:-100px;"></div>
-  <div class="shape-circle" style="width:300px;height:300px;background:#7c3aed;bottom:-100px;left:-80px;"></div>
-  <div class="center">
-    <div class="badge">Q3 2025 Strategy</div>
-    <h1>Product Roadmap</h1>
-    <p class="subtitle">Scaling infrastructure & expanding market reach</p>
-    <svg width="48" height="48" viewBox="0 0 48 48" style="margin-top:40px;opacity:0.3;">
-      <polyline points="24,8 24,40" stroke="#2563eb" stroke-width="2" fill="none"/>
-      <polyline points="16,32 24,40 32,32" stroke="#2563eb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<section data-background-gradient="linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%)">
+  <div class="shape-circle" style="width:500px;height:500px;background:#3b82f6;top:-150px;right:-100px;opacity:0.12;"></div>
+  <div class="shape-circle" style="width:300px;height:300px;background:#8b5cf6;bottom:-80px;left:-60px;opacity:0.1;"></div>
+  <div class="center-layout">
+    <svg width="64" height="64" viewBox="0 0 64 64" style="margin-bottom:24px;">
+      <rect x="8" y="12" width="48" height="36" rx="4" fill="none" stroke="#60a5fa" stroke-width="3"/>
+      <rect x="16" y="20" width="20" height="4" rx="2" fill="#60a5fa"/>
+      <rect x="16" y="28" width="32" height="3" rx="1.5" fill="#60a5fa" opacity="0.5"/>
+      <rect x="16" y="34" width="28" height="3" rx="1.5" fill="#60a5fa" opacity="0.3"/>
+      <circle cx="44" cy="56" r="6" fill="#3b82f6"/>
+      <polyline points="42,56 44,58 47,54" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
     </svg>
+    <div class="title-main" style="color:#fff;">Slide Editor</div>
+    <p class="title-sub" style="color:#94a3b8;">AI-powered presentations in your browser</p>
+    <p style="font-size:22px;color:#64748b;margin-top:32px;">No sign-up · No backend · Works offline</p>
   </div>
-  <div class="bottom-label">Confidential — Internal Use Only</div>
 </section>
 
 <section>
-  <div class="shape-rect" style="width:400px;height:400px;background:#2563eb;top:-80px;right:-120px;"></div>
-  <div class="accent-bar"></div>
-  <h2>Key Objectives</h2>
-  <ul>
-    <li>Launch v2.0 platform with real-time collaboration</li>
-    <li>Expand to 3 new international markets</li>
-    <li>Reduce infrastructure costs by 30%</li>
-    <li>Grow active user base to 500K monthly</li>
-  </ul>
-  <div class="bottom-label">Page 2</div>
-</section>
-
-<section>
-  <div class="shape-circle" style="width:350px;height:350px;background:#7c3aed;bottom:-120px;right:-80px;"></div>
-  <div class="accent-bar"></div>
-  <h2>Strategic Pillars</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Performance</h3>
-      <p>Sub-100ms response times across all API endpoints with edge caching</p>
-    </div>
-    <div class="card">
-      <h3>Scale</h3>
-      <p>Horizontal auto-scaling to handle 10x traffic spikes</p>
-    </div>
-    <div class="card">
-      <h3>Security</h3>
-      <p>SOC 2 Type II compliance and end-to-end encryption</p>
-    </div>
-    <div class="card">
-      <h3>Experience</h3>
-      <p>Redesigned onboarding reducing time-to-value by 60%</p>
+  <div class="shape-circle" style="width:400px;height:400px;background:#2563eb;top:-120px;right:-100px;"></div>
+  <div class="slide-content">
+    <div class="accent-bar"></div>
+    <div class="heading">What It Does</div>
+    <div class="body" style="max-width:900px;">
+      <div class="feature-item">
+        <svg class="feature-icon" viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="3" fill="none" stroke="#2563eb" stroke-width="2.5"/><path d="M14 24l6 6 14-14" stroke="#2563eb" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="feature-text"><strong>Describe your deck in plain language</strong> — AI generates styled HTML slides instantly</span>
+      </div>
+      <div class="feature-item">
+        <svg class="feature-icon" viewBox="0 0 48 48"><rect x="6" y="6" width="16" height="12" rx="2" fill="#2563eb" opacity="0.3"/><rect x="26" y="6" width="16" height="12" rx="2" fill="#2563eb" opacity="0.3"/><rect x="6" y="22" width="16" height="12" rx="2" fill="#2563eb" opacity="0.3"/><rect x="26" y="22" width="16" height="12" rx="2" fill="#2563eb" opacity="0.3"/><path d="M12 38h24" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span class="feature-text"><strong>Visual editor with live preview</strong> — see every slide rendered as you edit</span>
+      </div>
+      <div class="feature-item">
+        <svg class="feature-icon" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="4" fill="none" stroke="#2563eb" stroke-width="2.5"/><path d="M16 24h16M24 16v16" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span class="feature-text"><strong>Present fullscreen</strong> — keyboard, click, and touch navigation</span>
+      </div>
     </div>
   </div>
-  <div class="bottom-label">Page 3</div>
 </section>
 
 <section>
-  <div class="shape-rect" style="width:500px;height:300px;background:#2563eb;top:-60px;left:-150px;"></div>
+  <div class="slide-content">
   <div class="accent-bar"></div>
-  <h2>Timeline</h2>
-  <svg width="700" height="120" viewBox="0 0 700 120" style="margin-top:24px;">
-    <line x1="50" y1="60" x2="650" y2="60" stroke="#e2e8f0" stroke-width="3"/>
-    <circle cx="50" cy="60" r="12" fill="#2563eb"/>
-    <circle cx="250" cy="60" r="12" fill="#2563eb"/>
-    <circle cx="450" cy="60" r="12" fill="#7c3aed"/>
-    <circle cx="650" cy="60" r="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-    <text x="50" y="95" text-anchor="middle" font-size="13" fill="#475569">Jul — Research</text>
-    <text x="250" y="95" text-anchor="middle" font-size="13" fill="#475569">Aug — Build</text>
-    <text x="450" y="95" text-anchor="middle" font-size="13" fill="#475569">Sep — Beta</text>
-    <text x="650" y="95" text-anchor="middle" font-size="13" fill="#475569">Oct — Launch</text>
-  </svg>
-  <p style="margin-top:32px;">Milestones reviewed bi-weekly with stakeholder sign-off at each gate.</p>
-  <div class="bottom-label">Page 4</div>
+  <div class="heading">Styling Capabilities</div>
+  <div class="grid-3">
+    <div class="card">
+      <svg width="32" height="32" viewBox="0 0 32 32" style="margin-bottom:12px;"><circle cx="16" cy="16" r="12" fill="none" stroke="#2563eb" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="#2563eb" opacity="0.3"/></svg>
+      <div class="card-title">Custom Fonts</div>
+      <p class="card-body">Google Fonts via @import</p>
+    </div>
+    <div class="card">
+      <svg width="32" height="32" viewBox="0 0 32 32" style="margin-bottom:12px;"><rect x="4" y="4" width="24" height="24" rx="4" fill="url(#grad1)"/><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3b82f6"/><stop offset="100%" style="stop-color:#8b5cf6"/></linearGradient></defs></svg>
+      <div class="card-title">Gradients</div>
+      <p class="card-body">CSS & background gradients</p>
+    </div>
+    <div class="card">
+      <svg width="32" height="32" viewBox="0 0 32 32" style="margin-bottom:12px;"><polygon points="16,4 28,28 4,28" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="20" r="3" fill="#2563eb" opacity="0.4"/></svg>
+      <div class="card-title">Inline SVG</div>
+      <p class="card-body">Diagrams, icons, charts</p>
+    </div>
+    <div class="card">
+      <svg width="32" height="32" viewBox="0 0 32 32" style="margin-bottom:12px;"><rect x="4" y="12" width="24" height="12" rx="2" fill="none" stroke="#2563eb" stroke-width="2"/><rect x="8" y="16" width="6" height="4" rx="1" fill="#2563eb" opacity="0.4"/><rect x="18" y="16" width="6" height="4" rx="1" fill="#2563eb" opacity="0.2"/></svg>
+      <div class="card-title">Grid Layouts</div>
+      <p class="card-body">CSS Grid & Flexbox</p>
+    </div>
+    <div class="card">
+      <svg width="32" height="32" viewBox="0 0 32 32" style="margin-bottom:12px;"><circle cx="10" cy="16" r="4" fill="#2563eb" opacity="0.3"/><circle cx="16" cy="16" r="4" fill="#2563eb" opacity="0.5"/><circle cx="22" cy="16" r="4" fill="#2563eb" opacity="0.8"/></svg>
+      <div class="card-title">Fragments</div>
+      <p class="card-body">Step-by-step reveals</p>
+    </div>
+    <div class="card">
+      <svg width="32" height="32" viewBox="0 0 32 32" style="margin-bottom:12px;"><path d="M6 16h6l4-8 4 16 4-8h6" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="card-title">Animations</div>
+      <p class="card-body">CSS transitions & keyframes</p>
+    </div>
+  </div>
+  </div>
 </section>
 
-<section>
-  <div class="shape-circle" style="width:600px;height:600px;background:#2563eb;top:-200px;left:-200px;"></div>
-  <div class="center">
-    <h1>Thank You</h1>
-    <p class="subtitle">Questions & Discussion</p>
-    <svg width="64" height="64" viewBox="0 0 64 64" style="margin-top:32px;">
-      <circle cx="32" cy="32" r="28" fill="none" stroke="#2563eb" stroke-width="3"/>
-      <text x="32" y="40" text-anchor="middle" font-size="24" fill="#2563eb">?</text>
-    </svg>
+<section data-background-color="#f8fafc">
+  <div class="slide-content">
+    <div class="accent-bar"></div>
+    <div class="heading">How It Works</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:48px;margin-top:40px;">
+      <div style="display:flex;flex-direction:column;align-items:center;width:160px;">
+        <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="28" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#2563eb">1</text></svg>
+        <p style="font-size:22px;margin:12px 0 0;color:#334155;font-weight:600;text-align:center;">Describe</p>
+        <p style="font-size:18px;color:#64748b;margin:4px 0 0;text-align:center;">Type what you want</p>
+      </div>
+      <svg width="32" height="32" viewBox="0 0 32 32"><path d="M8 16h16M20 10l6 6-6 6" stroke="#cbd5e1" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div style="display:flex;flex-direction:column;align-items:center;width:160px;">
+        <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="28" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#2563eb">2</text></svg>
+        <p style="font-size:22px;margin:12px 0 0;color:#334155;font-weight:600;text-align:center;">Generate</p>
+        <p style="font-size:18px;color:#64748b;margin:4px 0 0;text-align:center;">AI creates slides</p>
+      </div>
+      <svg width="32" height="32" viewBox="0 0 32 32"><path d="M8 16h16M20 10l6 6-6 6" stroke="#cbd5e1" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div style="display:flex;flex-direction:column;align-items:center;width:160px;">
+        <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="28" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#2563eb">3</text></svg>
+        <p style="font-size:22px;margin:12px 0 0;color:#334155;font-weight:600;text-align:center;">Present</p>
+        <p style="font-size:18px;color:#64748b;margin:4px 0 0;text-align:center;">Go fullscreen</p>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:22px;color:#64748b;margin-top:48px;">All data stays in your browser — nothing leaves your machine</p>
   </div>
-  <div class="bottom-label">Confidential — Internal Use Only</div>
+</section>
+
+<section data-background-gradient="linear-gradient(135deg, #1e293b 0%, #0f172a 100%)" data-transition="zoom">
+  <div class="center-layout">
+    <div style="font-size:48px;font-weight:700;color:#fff;margin-bottom:16px;">Built With</div>
+    <div style="display:flex;gap:32px;margin-top:32px;flex-wrap:wrap;justify-content:center;">
+      <div class="fragment" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 32px;text-align:center;min-width:180px;">
+        <svg width="40" height="40" viewBox="0 0 40 40" style="margin-bottom:12px;"><circle cx="20" cy="20" r="8" fill="none" stroke="#60a5fa" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#60a5fa" stroke-width="1.5" transform="rotate(0 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#60a5fa" stroke-width="1.5" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#60a5fa" stroke-width="1.5" transform="rotate(120 20 20)"/></svg>
+        <div style="font-size:24px;font-weight:600;color:#60a5fa;">React 19</div>
+        <div style="font-size:18px;color:#94a3b8;margin-top:4px;">UI Framework</div>
+      </div>
+      <div class="fragment" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 32px;text-align:center;min-width:180px;">
+        <svg width="40" height="40" viewBox="0 0 40 40" style="margin-bottom:12px;"><rect x="6" y="10" width="28" height="20" rx="3" fill="none" stroke="#60a5fa" stroke-width="1.5"/><path d="M12 18l4 4-4 4" stroke="#60a5fa" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="26" x2="28" y2="26" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/></svg>
+        <div style="font-size:24px;font-weight:600;color:#60a5fa;">reveal.js</div>
+        <div style="font-size:18px;color:#94a3b8;margin-top:4px;">Slide Engine</div>
+      </div>
+      <div class="fragment" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 32px;text-align:center;min-width:180px;">
+        <svg width="40" height="40" viewBox="0 0 40 40" style="margin-bottom:12px;"><polygon points="20,4 36,30 4,30" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linejoin="round"/><line x1="20" y1="14" x2="20" y2="22" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="26" r="1.5" fill="#60a5fa"/></svg>
+        <div style="font-size:24px;font-weight:600;color:#60a5fa;">Vite</div>
+        <div style="font-size:18px;color:#94a3b8;margin-top:4px;">Build Tool</div>
+      </div>
+      <div class="fragment" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 32px;text-align:center;min-width:180px;">
+        <svg width="40" height="40" viewBox="0 0 40 40" style="margin-bottom:12px;"><rect x="8" y="12" width="24" height="18" rx="3" fill="none" stroke="#60a5fa" stroke-width="1.5"/><path d="M8 18h24" stroke="#60a5fa" stroke-width="1.5"/><circle cx="12" cy="15" r="1" fill="#60a5fa"/><circle cx="16" cy="15" r="1" fill="#60a5fa"/><rect x="12" y="22" width="16" height="4" rx="1" fill="#60a5fa" opacity="0.3"/></svg>
+        <div style="font-size:24px;font-weight:600;color:#60a5fa;">localStorage</div>
+        <div style="font-size:18px;color:#94a3b8;margin-top:4px;">Persistence</div>
+      </div>
+    </div>
+    <p style="font-size:20px;color:#64748b;margin-top:40px;">No backend · No accounts · Fully offline-capable</p>
+  </div>
+</section>
+
+<section data-background-gradient="linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)">
+  <div class="center-layout">
+    <div style="font-size:56px;font-weight:700;color:#fff;margin-bottom:16px;">Get Started</div>
+    <p style="font-size:28px;color:rgba(255,255,255,0.8);margin:0 0 40px;">Create your first deck in seconds</p>
+    <div style="display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:12px;padding:16px 32px;">
+      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span style="font-size:24px;color:#fff;font-weight:500;">New Presentation</span>
+    </div>
+    <p style="font-size:20px;color:rgba(255,255,255,0.5);margin-top:32px;">Describe your topic and let AI handle the rest</p>
+  </div>
 </section>`;

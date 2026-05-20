@@ -1,3 +1,4 @@
+import PromptTemplateModal from "@/components/PromptTemplateModal";
 import SlideList from "@/components/SlideList";
 import { PLACEHOLDER_HTML } from "@/utils/placeholder";
 import { loadContent, saveContent } from "@/utils/storage";
@@ -10,6 +11,7 @@ interface EditorProps {
 export default function Editor({ onPresent }: EditorProps) {
 	const [html, setHtml] = useState(() => loadContent() ?? PLACEHOLDER_HTML);
 	const [error, setError] = useState<string | null>(null);
+	const [showPrompt, setShowPrompt] = useState(false);
 	const saveTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
 
 	useEffect(() => {
@@ -43,15 +45,24 @@ export default function Editor({ onPresent }: EditorProps) {
 		<div className="flex flex-col h-screen">
 			<header className="flex items-center justify-between px-4 py-2 border-b border-gray-700 bg-gray-900">
 				<h1 className="text-sm font-medium text-gray-300">Slide Editor</h1>
-				{onPresent && (
+				<div className="flex gap-2">
 					<button
 						type="button"
-						onClick={onPresent}
-						className="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-500"
+						onClick={() => setShowPrompt(true)}
+						className="px-3 py-1 text-sm bg-gray-700 text-gray-200 rounded hover:bg-gray-600 transition-colors"
 					>
-						Present
+						AI Prompt
 					</button>
-				)}
+					{onPresent && (
+						<button
+							type="button"
+							onClick={onPresent}
+							className="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-500"
+						>
+							Present
+						</button>
+					)}
+				</div>
 			</header>
 			{error && (
 				<div
@@ -78,6 +89,10 @@ export default function Editor({ onPresent }: EditorProps) {
 					<SlideList html={html} />
 				</div>
 			</div>
+			<PromptTemplateModal
+				open={showPrompt}
+				onClose={() => setShowPrompt(false)}
+			/>
 		</div>
 	);
 }

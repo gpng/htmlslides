@@ -22,7 +22,7 @@ export default function SlideThumbnail({
 		const slidesContainer = deckRef.current.querySelector(".slides");
 		if (!slidesContainer) return;
 
-		slidesContainer.innerHTML = `<style>.reveal .slides section { background: #fff; color: #000; text-align: left; }${preamble}</style><section>${slideHtml}</section>`;
+		slidesContainer.innerHTML = `<style>.reveal .slides section { background: #fff; color: #000; text-align: left; height: 100%; }${preamble}</style><section>${slideHtml}</section>`;
 
 		if (revealRef.current) {
 			revealRef.current.destroy();
