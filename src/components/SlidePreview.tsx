@@ -28,7 +28,7 @@ export default function SlidePreview({
 		const slidesContainer = deckRef.current.querySelector(".slides");
 		if (!slidesContainer) return;
 
-		slidesContainer.innerHTML = `<style>.reveal .slides section { background: #fff; color: #000; text-align: left; height: 100%; }${preamble}</style>${slides.map((s) => `<section>${s}</section>`).join("")}`;
+		slidesContainer.innerHTML = `<style>.reveal .slides section { text-align: left; height: 100%; }${preamble}</style>${slides.map((s) => `<section ${s.attributes}>${s.content}</section>`).join("")}`;
 
 		if (revealRef.current) {
 			revealRef.current.destroy();
@@ -61,6 +61,15 @@ export default function SlidePreview({
 			revealRef.current = null;
 		};
 	}, [html, embedded, startSlide]);
+
+	useEffect(() => {
+		if (!deckRef.current) return;
+		const observer = new ResizeObserver(() => {
+			(revealRef.current as unknown as { layout?: () => void })?.layout?.();
+		});
+		observer.observe(deckRef.current);
+		return () => observer.disconnect();
+	}, []);
 
 	useEffect(() => {
 		if (!onExit) return;

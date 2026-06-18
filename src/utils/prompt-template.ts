@@ -75,8 +75,8 @@ Supported Features
 - Iframes — YouTube embeds etc. (if the source allows framing)
 - Google Fonts — via @import at the top of the <style> block
 - Emoji — as quick visual elements
-- Per-slide backgrounds — data-background-color="#hex" attribute on <section>
-- Gradient backgrounds — data-background-gradient="linear-gradient(135deg, #color1 0%, #color2 100%)" attribute on <section>
+- Per-slide backgrounds — data-background-color="#hex" attribute on <section>. Slides WITHOUT a data-background-* attribute render on a WHITE background by default, so use dark text colors for those slides.
+- Gradient backgrounds — data-background-gradient="linear-gradient(135deg, #color1 0%, #color2 100%)" attribute on <section>. When using a dark background, set text color to #fff or light colors explicitly.
 - Transitions — data-transition attribute on <section> (values: slide, fade, convex, concave, zoom, none)
 - Fragment animations — class="fragment" for step-by-step reveals (children appear one at a time on click/advance). Variants: fragment fade-up, fragment fade-down, fragment fade-in-then-out, fragment highlight-red, fragment highlight-blue, fragment highlight-green
 

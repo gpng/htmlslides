@@ -1,15 +1,16 @@
+import type { SlideEntry } from "@/utils/parse-slides";
 import { useEffect, useRef } from "react";
 import Reveal from "reveal.js";
 import "reveal.js/dist/reveal.css";
 
 interface SlideThumbnailProps {
-	slideHtml: string;
+	slide: SlideEntry;
 	preamble: string;
 	index: number;
 }
 
 export default function SlideThumbnail({
-	slideHtml,
+	slide,
 	preamble,
 	index,
 }: SlideThumbnailProps) {
@@ -22,7 +23,7 @@ export default function SlideThumbnail({
 		const slidesContainer = deckRef.current.querySelector(".slides");
 		if (!slidesContainer) return;
 
-		slidesContainer.innerHTML = `<style>.reveal .slides section { background: #fff; color: #000; text-align: left; height: 100%; }${preamble}</style><section>${slideHtml}</section>`;
+		slidesContainer.innerHTML = `<style>.reveal .slides section { text-align: left; height: 100%; }${preamble}</style><section ${slide.attributes}>${slide.content}</section>`;
 
 		if (revealRef.current) {
 			revealRef.current.destroy();
@@ -53,7 +54,16 @@ export default function SlideThumbnail({
 			deck.destroy();
 			revealRef.current = null;
 		};
-	}, [slideHtml, preamble]);
+	}, [slide, preamble]);
+
+	useEffect(() => {
+		if (!deckRef.current) return;
+		const observer = new ResizeObserver(() => {
+			(revealRef.current as unknown as { layout?: () => void })?.layout?.();
+		});
+		observer.observe(deckRef.current);
+		return () => observer.disconnect();
+	}, []);
 
 	return (
 		<div

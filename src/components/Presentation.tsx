@@ -7,7 +7,7 @@ interface PresentationProps {
 
 export default function Presentation({ html, onExit }: PresentationProps) {
 	return (
-		<div className="fixed inset-0 z-50 bg-black">
+		<div className="fixed inset-0 z-50 bg-white">
 			<SlidePreview html={html} embedded={false} onExit={onExit} />
 		</div>
 	);

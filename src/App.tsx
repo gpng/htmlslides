@@ -1,6 +1,6 @@
 import Editor from "@/components/Editor";
 import Presentation from "@/components/Presentation";
-import { loadContent, saveContent } from "@/utils/storage";
+import { saveContent } from "@/utils/storage";
 import { decodeFromHash } from "@/utils/url-codec";
 import { useCallback, useEffect, useState } from "react";
 
@@ -36,8 +36,7 @@ export default function App() {
 		handleHashLoad();
 	}, []);
 
-	const handlePresent = useCallback(() => {
-		const html = loadContent() ?? "";
+	const handlePresent = useCallback((html: string) => {
 		if (!html.trim()) return;
 		setPresentHtml(html);
 		setMode("presentation");

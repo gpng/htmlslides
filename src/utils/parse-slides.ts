@@ -1,5 +1,10 @@
+export interface SlideEntry {
+	content: string;
+	attributes: string;
+}
+
 export interface ParseResult {
-	slides: string[];
+	slides: SlideEntry[];
 	preamble: string;
 }
 
@@ -15,15 +20,18 @@ export function parseSlides(html: string): ParseResult {
 	const sections = body.querySelectorAll(":scope > section");
 
 	if (sections.length === 0) {
-		return { slides: [html], preamble: "" };
+		return { slides: [{ content: html, attributes: "" }], preamble: "" };
 	}
 
 	const preambleParts: string[] = [];
-	const slides: string[] = [];
+	const slides: SlideEntry[] = [];
 
 	for (const child of body.children) {
 		if (child.tagName === "SECTION") {
-			slides.push(child.innerHTML);
+			const attrs = Array.from(child.attributes)
+				.map((a) => `${a.name}="${a.value}"`)
+				.join(" ");
+			slides.push({ content: child.innerHTML, attributes: attrs });
 		} else {
 			preambleParts.push(child.outerHTML);
 		}

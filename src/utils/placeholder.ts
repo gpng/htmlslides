@@ -195,6 +195,58 @@ export const PLACEHOLDER_HTML = `<style>
 
 <section>
   <div class="slide-content">
+    <div class="accent-bar"></div>
+    <div class="heading">Why HTML?</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Full Creative Control</div>
+        <p class="card-body">CSS gradients, animations, SVG diagrams, custom fonts — no theme limitations or proprietary formats</p>
+      </div>
+      <div class="card">
+        <div class="card-title">AI-Native Format</div>
+        <p class="card-body">LLMs produce HTML fluently — no plugins, no conversion steps, just paste and present</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Zero Lock-in</div>
+        <p class="card-body">Plain text you own forever — version control, copy-paste, inspect, edit anywhere</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Web-Native</div>
+        <p class="card-body">Runs in any browser — no installs, no export, share via URL</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-background-color="#f8fafc">
+  <div class="slide-content">
+    <div class="accent-bar"></div>
+    <div class="heading">How It Works</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:48px;margin-top:40px;">
+      <div style="display:flex;flex-direction:column;align-items:center;width:160px;">
+        <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="28" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#2563eb">1</text></svg>
+        <p style="font-size:22px;margin:12px 0 0;color:#334155;font-weight:600;text-align:center;">Describe</p>
+        <p style="font-size:18px;color:#64748b;margin:4px 0 0;text-align:center;">Type what you want</p>
+      </div>
+      <svg width="32" height="32" viewBox="0 0 32 32"><path d="M8 16h16M20 10l6 6-6 6" stroke="#cbd5e1" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div style="display:flex;flex-direction:column;align-items:center;width:160px;">
+        <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="28" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#2563eb">2</text></svg>
+        <p style="font-size:22px;margin:12px 0 0;color:#334155;font-weight:600;text-align:center;">Generate</p>
+        <p style="font-size:18px;color:#64748b;margin:4px 0 0;text-align:center;">AI creates slides</p>
+      </div>
+      <svg width="32" height="32" viewBox="0 0 32 32"><path d="M8 16h16M20 10l6 6-6 6" stroke="#cbd5e1" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div style="display:flex;flex-direction:column;align-items:center;width:160px;">
+        <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="28" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#2563eb">3</text></svg>
+        <p style="font-size:22px;margin:12px 0 0;color:#334155;font-weight:600;text-align:center;">Present</p>
+        <p style="font-size:18px;color:#64748b;margin:4px 0 0;text-align:center;">Go fullscreen</p>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:22px;color:#64748b;margin-top:48px;">All data stays in your browser — nothing leaves your machine</p>
+  </div>
+</section>
+
+<section>
+  <div class="slide-content">
   <div class="accent-bar"></div>
   <div class="heading">Styling Capabilities</div>
   <div class="grid-3">
@@ -232,53 +284,26 @@ export const PLACEHOLDER_HTML = `<style>
   </div>
 </section>
 
-<section data-background-color="#f8fafc">
-  <div class="slide-content">
-    <div class="accent-bar"></div>
-    <div class="heading">How It Works</div>
-    <div style="display:flex;align-items:center;justify-content:center;gap:48px;margin-top:40px;">
-      <div style="display:flex;flex-direction:column;align-items:center;width:160px;">
-        <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="28" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#2563eb">1</text></svg>
-        <p style="font-size:22px;margin:12px 0 0;color:#334155;font-weight:600;text-align:center;">Describe</p>
-        <p style="font-size:18px;color:#64748b;margin:4px 0 0;text-align:center;">Type what you want</p>
-      </div>
-      <svg width="32" height="32" viewBox="0 0 32 32"><path d="M8 16h16M20 10l6 6-6 6" stroke="#cbd5e1" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div style="display:flex;flex-direction:column;align-items:center;width:160px;">
-        <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="28" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#2563eb">2</text></svg>
-        <p style="font-size:22px;margin:12px 0 0;color:#334155;font-weight:600;text-align:center;">Generate</p>
-        <p style="font-size:18px;color:#64748b;margin:4px 0 0;text-align:center;">AI creates slides</p>
-      </div>
-      <svg width="32" height="32" viewBox="0 0 32 32"><path d="M8 16h16M20 10l6 6-6 6" stroke="#cbd5e1" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div style="display:flex;flex-direction:column;align-items:center;width:160px;">
-        <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="28" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#2563eb">3</text></svg>
-        <p style="font-size:22px;margin:12px 0 0;color:#334155;font-weight:600;text-align:center;">Present</p>
-        <p style="font-size:18px;color:#64748b;margin:4px 0 0;text-align:center;">Go fullscreen</p>
-      </div>
-    </div>
-    <p style="text-align:center;font-size:22px;color:#64748b;margin-top:48px;">All data stays in your browser — nothing leaves your machine</p>
-  </div>
-</section>
-
 <section data-background-gradient="linear-gradient(135deg, #1e293b 0%, #0f172a 100%)" data-transition="zoom">
   <div class="center-layout">
     <div style="font-size:48px;font-weight:700;color:#fff;margin-bottom:16px;">Built With</div>
     <div style="display:flex;gap:32px;margin-top:32px;flex-wrap:wrap;justify-content:center;">
-      <div class="fragment" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 32px;text-align:center;min-width:180px;">
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 32px;text-align:center;min-width:180px;display:flex;flex-direction:column;align-items:center;">
         <svg width="40" height="40" viewBox="0 0 40 40" style="margin-bottom:12px;"><circle cx="20" cy="20" r="8" fill="none" stroke="#60a5fa" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#60a5fa" stroke-width="1.5" transform="rotate(0 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#60a5fa" stroke-width="1.5" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#60a5fa" stroke-width="1.5" transform="rotate(120 20 20)"/></svg>
         <div style="font-size:24px;font-weight:600;color:#60a5fa;">React 19</div>
         <div style="font-size:18px;color:#94a3b8;margin-top:4px;">UI Framework</div>
       </div>
-      <div class="fragment" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 32px;text-align:center;min-width:180px;">
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 32px;text-align:center;min-width:180px;display:flex;flex-direction:column;align-items:center;">
         <svg width="40" height="40" viewBox="0 0 40 40" style="margin-bottom:12px;"><rect x="6" y="10" width="28" height="20" rx="3" fill="none" stroke="#60a5fa" stroke-width="1.5"/><path d="M12 18l4 4-4 4" stroke="#60a5fa" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="26" x2="28" y2="26" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/></svg>
         <div style="font-size:24px;font-weight:600;color:#60a5fa;">reveal.js</div>
         <div style="font-size:18px;color:#94a3b8;margin-top:4px;">Slide Engine</div>
       </div>
-      <div class="fragment" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 32px;text-align:center;min-width:180px;">
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 32px;text-align:center;min-width:180px;display:flex;flex-direction:column;align-items:center;">
         <svg width="40" height="40" viewBox="0 0 40 40" style="margin-bottom:12px;"><polygon points="20,4 36,30 4,30" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linejoin="round"/><line x1="20" y1="14" x2="20" y2="22" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="26" r="1.5" fill="#60a5fa"/></svg>
         <div style="font-size:24px;font-weight:600;color:#60a5fa;">Vite</div>
         <div style="font-size:18px;color:#94a3b8;margin-top:4px;">Build Tool</div>
       </div>
-      <div class="fragment" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 32px;text-align:center;min-width:180px;">
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 32px;text-align:center;min-width:180px;display:flex;flex-direction:column;align-items:center;">
         <svg width="40" height="40" viewBox="0 0 40 40" style="margin-bottom:12px;"><rect x="8" y="12" width="24" height="18" rx="3" fill="none" stroke="#60a5fa" stroke-width="1.5"/><path d="M8 18h24" stroke="#60a5fa" stroke-width="1.5"/><circle cx="12" cy="15" r="1" fill="#60a5fa"/><circle cx="16" cy="15" r="1" fill="#60a5fa"/><rect x="12" y="22" width="16" height="4" rx="1" fill="#60a5fa" opacity="0.3"/></svg>
         <div style="font-size:24px;font-weight:600;color:#60a5fa;">localStorage</div>
         <div style="font-size:18px;color:#94a3b8;margin-top:4px;">Persistence</div>
@@ -291,11 +316,11 @@ export const PLACEHOLDER_HTML = `<style>
 <section data-background-gradient="linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)">
   <div class="center-layout">
     <div style="font-size:56px;font-weight:700;color:#fff;margin-bottom:16px;">Get Started</div>
-    <p style="font-size:28px;color:rgba(255,255,255,0.8);margin:0 0 40px;">Create your first deck in seconds</p>
+    <p style="font-size:28px;color:rgba(255,255,255,0.8);margin:0 0 40px;">Click <strong>"AI Prompt"</strong> in the top-right corner, copy the prompt, and paste it into your AI</p>
     <div style="display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:12px;padding:16px 32px;">
-      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
-      <span style="font-size:24px;color:#fff;font-weight:500;">New Presentation</span>
+      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="9" y="3" width="6" height="4" rx="1" stroke="#fff" stroke-width="2" fill="none"/></svg>
+      <span style="font-size:24px;color:#fff;font-weight:500;">AI Prompt → Copy → Paste into AI</span>
     </div>
-    <p style="font-size:20px;color:rgba(255,255,255,0.5);margin-top:32px;">Describe your topic and let AI handle the rest</p>
+    <p style="font-size:20px;color:rgba(255,255,255,0.5);margin-top:32px;">Then paste the generated HTML back into the editor on the left</p>
   </div>
 </section>`;

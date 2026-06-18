@@ -23,7 +23,7 @@ export default function SlideList({ html }: SlideListProps) {
 				<SlideThumbnail
 					// biome-ignore lint/suspicious/noArrayIndexKey: slides are static content
 					key={`slide-${i}`}
-					slideHtml={slide}
+					slide={slide}
 					preamble={preamble}
 					index={i}
 				/>
