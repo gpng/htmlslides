@@ -169,6 +169,7 @@ export const PLACEHOLDER_HTML = `<style>
     <p class="title-sub" style="color:#94a3b8;">AI-powered presentations in your browser</p>
     <p style="font-size:22px;color:#64748b;margin-top:32px;">No sign-up · No backend · Works offline</p>
   </div>
+  <aside class="notes">Welcome slide. Introduce this as a slide editor that runs entirely in the browser — no accounts, no server, nothing to install. Set expectations: everything from here on is generated and edited as plain HTML.</aside>
 </section>
 
 <section>
@@ -189,8 +190,13 @@ export const PLACEHOLDER_HTML = `<style>
         <svg class="feature-icon" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="4" fill="none" stroke="#2563eb" stroke-width="2.5"/><path d="M16 24h16M24 16v16" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/></svg>
         <span class="feature-text"><strong>Present fullscreen</strong> — keyboard, click, and touch navigation</span>
       </div>
+      <div class="feature-item">
+        <svg class="feature-icon" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="24" rx="3" fill="none" stroke="#2563eb" stroke-width="2.5"/><line x1="14" y1="18" x2="30" y2="18" stroke="#2563eb" stroke-width="2" stroke-linecap="round" opacity="0.6"/><line x1="14" y1="24" x2="34" y2="24" stroke="#2563eb" stroke-width="2" stroke-linecap="round" opacity="0.3"/></svg>
+        <span class="feature-text"><strong>Speaker notes</strong> — press <code>S</code> for a presenter view with notes, next-slide preview, and timer</span>
+      </div>
     </div>
   </div>
+  <aside class="notes">Four core capabilities: (1) describe-to-generate via AI, (2) live visual editor, (3) fullscreen presenting, (4) speaker notes via presenter view. Emphasize the loop is fast — describe, see it rendered immediately, present. No separate export step. For the speaker notes point specifically: press S during presentation to pop open a separate presenter window — it's native reveal.js, no extra setup.</aside>
 </section>
 
 <section>
@@ -216,6 +222,7 @@ export const PLACEHOLDER_HTML = `<style>
       </div>
     </div>
   </div>
+  <aside class="notes">Why HTML as the slide format instead of a proprietary format: full CSS/SVG control, AI models already write HTML fluently, content is plain text you own, and it's inherently web-native — shareable by URL.</aside>
 </section>
 
 <section data-background-color="#f8fafc">
@@ -243,6 +250,7 @@ export const PLACEHOLDER_HTML = `<style>
     </div>
     <p style="text-align:center;font-size:22px;color:#64748b;margin-top:48px;">All data stays in your browser — nothing leaves your machine</p>
   </div>
+  <aside class="notes">Walk through the 3-step flow: describe what you want, AI generates the HTML, you present fullscreen. Reinforce the privacy angle — everything stays local, nothing is sent to a server.</aside>
 </section>
 
 <section>
@@ -282,6 +290,7 @@ export const PLACEHOLDER_HTML = `<style>
     </div>
   </div>
   </div>
+  <aside class="notes">If pressed on customization: anything CSS/SVG can do is fair game — fonts, gradients, inline diagrams, grid layouts, fragment-based reveals, and animations. This is the pitch for power users who find template-based tools limiting.</aside>
 </section>
 
 <section data-background-gradient="linear-gradient(135deg, #1e293b 0%, #0f172a 100%)" data-transition="zoom">
@@ -311,6 +320,7 @@ export const PLACEHOLDER_HTML = `<style>
     </div>
     <p style="font-size:20px;color:#64748b;margin-top:40px;">No backend · No accounts · Fully offline-capable</p>
   </div>
+  <aside class="notes">Tech stack slide — keep brief unless audience is technical. Key point either way: localStorage means persistence without any backend infrastructure.</aside>
 </section>
 
 <section data-background-gradient="linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)">
@@ -323,4 +333,5 @@ export const PLACEHOLDER_HTML = `<style>
     </div>
     <p style="font-size:20px;color:rgba(255,255,255,0.5);margin-top:32px;">Then paste the generated HTML back into the editor on the left</p>
   </div>
+  <aside class="notes">Closing call-to-action. Point directly at the "AI Prompt" button — that's the actual next step for anyone watching who wants to try this themselves.</aside>
 </section>`;

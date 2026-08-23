@@ -7,7 +7,7 @@ import { encodeToHash } from "@/utils/url-codec";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 interface EditorProps {
-	onPresent?: (html: string) => void;
+	onPresent?: (html: string, presenterMode: boolean) => void;
 	initialContent?: string | null;
 }
 
@@ -124,13 +124,22 @@ export default function Editor({ onPresent, initialContent }: EditorProps) {
 						{shareButtonText}
 					</button>
 					{onPresent && (
-						<button
-							type="button"
-							onClick={() => onPresent(html)}
-							className="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-500"
-						>
-							Present
-						</button>
+						<>
+							<button
+								type="button"
+								onClick={() => onPresent(html, true)}
+								className="px-3 py-1 text-sm bg-gray-700 text-gray-200 rounded hover:bg-gray-600 transition-colors"
+							>
+								Presenter View
+							</button>
+							<button
+								type="button"
+								onClick={() => onPresent(html, false)}
+								className="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-500"
+							>
+								Present
+							</button>
+						</>
 					)}
 				</div>
 			</header>

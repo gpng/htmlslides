@@ -1,6 +1,7 @@
 import { parseSlides } from "@/utils/parse-slides";
 import { useEffect, useRef } from "react";
 import Reveal from "reveal.js";
+import Notes from "reveal.js/plugin/notes/notes.esm.js";
 import "reveal.js/dist/reveal.css";
 
 interface SlidePreviewProps {
@@ -8,6 +9,7 @@ interface SlidePreviewProps {
 	startSlide?: number;
 	embedded?: boolean;
 	onExit?: () => void;
+	openNotesOnReady?: boolean;
 }
 
 export default function SlidePreview({
@@ -15,6 +17,7 @@ export default function SlidePreview({
 	startSlide = 0,
 	embedded = true,
 	onExit,
+	openNotesOnReady = false,
 }: SlidePreviewProps) {
 	const deckRef = useRef<HTMLDivElement>(null);
 	const revealRef = useRef<Reveal | null>(null);
@@ -47,20 +50,28 @@ export default function SlidePreview({
 			margin: 0,
 			minScale: 0.2,
 			maxScale: 2.0,
+			plugins: embedded ? [] : [Notes],
 		});
 
+		let cancelled = false;
+
 		deck.initialize().then(() => {
+			if (cancelled) return;
 			revealRef.current = deck;
 			if (startSlide > 0) {
 				deck.slide(startSlide);
 			}
+			if (openNotesOnReady) {
+				deck.getPlugin("notes")?.open?.();
+			}
 		});
 
 		return () => {
+			cancelled = true;
 			deck.destroy();
 			revealRef.current = null;
 		};
-	}, [html, embedded, startSlide]);
+	}, [html, embedded, startSlide, openNotesOnReady]);
 
 	useEffect(() => {
 		if (!deckRef.current) return;

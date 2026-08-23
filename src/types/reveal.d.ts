@@ -13,6 +13,8 @@ declare module "reveal.js" {
 		margin?: number;
 		minScale?: number;
 		maxScale?: number;
+		// biome-ignore lint/suspicious/noExplicitAny: plugin shape varies
+		plugins?: any[];
 	}
 
 	class Reveal {
@@ -20,9 +22,15 @@ declare module "reveal.js" {
 		initialize(): Promise<void>;
 		destroy(): void;
 		slide(indexh: number, indexv?: number): void;
+		getPlugin(id: string): { open?: () => void } | undefined;
 	}
 
 	export default Reveal;
 }
 
 declare module "reveal.js/dist/reveal.css";
+declare module "reveal.js/plugin/notes/notes.esm.js" {
+	// biome-ignore lint/suspicious/noExplicitAny: plugin factory shape
+	const Notes: any;
+	export default Notes;
+}
